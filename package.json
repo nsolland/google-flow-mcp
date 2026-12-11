@@ -10,9 +10,9 @@
     "discover": "node -e \"console.log('Run: bash scripts/test-flow-image.sh')\""
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.9.0",
+    "@modelcontextprotocol/sdk": "^1.32.0",
     "playwright": "^1.61.1",
-    "zod": "^3.24.0"
+    "zod": "^4.6.7"
   },
   "engines": {
     "node": ">=18.0.0"
