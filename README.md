@@ -30,7 +30,7 @@ Service and may put your account at risk. **Use at your own risk, on your own ac
 
 ## Requirements
 
-- Node.js ≥ 18
+- Node.js ≥ 20
 - Google Chrome (Chrome 149+ needs Playwright ≥ 1.61.1, already pinned)
 - A Google account with access to Flow (Google AI Pro recommended)
 
