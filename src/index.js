@@ -26,6 +26,7 @@ import { handleDiscoverUi } from './tools/discover-ui.js';
 import { handleUseFlowTool } from './tools/use-flow-tool.js';
 import { jobQueue } from './queue/job-queue.js';
 import { takeScreenshot } from './utils/screenshots.js';
+import { inspectView } from './tools/inspect-view.js';
 import fs from 'fs';
 import path from 'path';
 
@@ -205,6 +206,12 @@ const TOOL_DEFINITIONS = [
     },
   },
   {
+    name: 'flow_inspect_view',
+    description: 'Observe the current Google Flow viewport as a native MCP image. Read-only; no generation, no credit spend. Visual evidence is not proof that a requested artifact is correct.',
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+  },
+  {
     name: 'flow_queue_status',
     description: 'Check the job queue: active job, pending queue, completed and failed job history.',
     inputSchema: {
@@ -348,6 +355,10 @@ async function handleToolCall(name, args) {
       const page = getPage();
       const ss = await takeScreenshot(page, args?.name || 'manual');
       return { content: [{ type: 'text', text: JSON.stringify({ screenshot: ss, message: 'Screenshot saved.' }) }] };
+    }
+
+    case 'flow_inspect_view': {
+      return await inspectView(getPage());
     }
 
     case 'flow_queue_status': {
