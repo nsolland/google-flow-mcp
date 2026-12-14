@@ -25,6 +25,7 @@ import { handleUseGridArchitect } from './tools/grid-architect.js';
 import { handleDiscoverUi } from './tools/discover-ui.js';
 import { handleUseFlowTool } from './tools/use-flow-tool.js';
 import { jobQueue } from './queue/job-queue.js';
+import { observeQueue } from './queue/observation.js';
 import { takeScreenshot } from './utils/screenshots.js';
 import { inspectView } from './tools/inspect-view.js';
 import fs from 'fs';
@@ -213,11 +214,13 @@ const TOOL_DEFINITIONS = [
   },
   {
     name: 'flow_queue_status',
-    description: 'Check the job queue: active job, pending queue, completed and failed job history.',
+    description: 'Read process-local job metadata, latest first; use job_id for exact observation. Completed activity does not prove artifact correctness.',
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     inputSchema: {
       type: 'object',
       properties: {
-        history_limit: { type: 'number', description: 'Number of recent history entries to return.', default: 5 },
+        history_limit: { type: 'integer', minimum: 0, description: 'Number of recent history entries; 0 returns no history. Ignored for exact job_id lookup.', default: 5 },
+        job_id: { type: 'string', minLength: 1, description: 'Exact process-local job ID.' },
       },
     },
   },
@@ -362,7 +365,8 @@ async function handleToolCall(name, args) {
     }
 
     case 'flow_queue_status': {
-      return { content: [{ type: 'text', text: JSON.stringify(jobQueue.getStatus(args?.history_limit), null, 2) }] };
+      const data = observeQueue(jobQueue, args === undefined ? {} : args);
+      return { content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data };
     }
 
     default:
