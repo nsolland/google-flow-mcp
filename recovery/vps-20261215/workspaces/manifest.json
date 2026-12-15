@@ -1,0 +1,31 @@
+[
+  {
+    "workspace": "google-flow",
+    "source_head": "551b554827f6e12ffae56b9e03e3568dfe8e24af",
+    "original_repo": "nsolland/google-flow-mcp",
+    "status": "ARCHIVE_ONLY_UNREVIEWED",
+    "files": [
+      {
+        "path": "src/browser/existing-gui.js",
+        "archive_path": "recovery/vps-20261215/workspaces/google-flow/src/browser/existing-gui.js",
+        "sha256": "84991f6e0e1e5ba6ff876d53ba2295ebf67e2b7a2f66b413af4d78220a164a7e",
+        "bytes": 4876
+      },
+      {
+        "path": "src/index.js",
+        "archive_path": "recovery/vps-20261215/workspaces/google-flow/src/index.js",
+        "sha256": "e4deef7e98feb27ce9263ba06b3f72712ca6b074f7c984d28e661569b1318fbc",
+        "bytes": 19863
+      },
+      {
+        "path": "tests/hermes-mcp.test.mjs",
+        "archive_path": "recovery/vps-20261215/workspaces/google-flow/tests/hermes-mcp.test.mjs",
+        "sha256": "34737803c98c3891e937ed6155aeb25070e0b49c3e9e86b93cb2de9611b78307",
+        "bytes": 1251
+      }
+    ],
+    "already_identical_on_default": [],
+    "held": [],
+    "notes": "Preservation of existing work; no tests rerun and no production activation."
+  }
+]
