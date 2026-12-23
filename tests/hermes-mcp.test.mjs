@@ -7,7 +7,12 @@ test('Hermes discovers Flow MCP and rejects unauthenticated credit spending',asy
  await client.connect(new StdioClientTransport({command:process.execPath,args:['src/index.js'],cwd:process.cwd(),env:process.env}));
  try {
   const {tools}=await client.listTools();
-  assert.equal(tools.length,17);
+  assert.deepEqual(tools.map(tool=>tool.name).sort(),[
+   'flow_connect','flow_disconnect','flow_status','flow_account_check','flow_discover_ui',
+   'flow_generate_image','flow_generate_video','flow_download_latest','flow_create_character',
+   'flow_import_character','flow_open_characters','flow_create_scene','flow_open_tools_gallery',
+   'flow_use_grid_architect','flow_use_tool','flow_screenshot','flow_inspect_view','flow_queue_status',
+  ].sort());
   assert.equal(tools.find(tool=>tool.name==='flow_generate_video').inputSchema.properties.auto_confirm.default,false);
   const status=await client.callTool({name:'flow_status',arguments:{}});
   assert.equal(status.isError,undefined);
